@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1224" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Space Brinjal — Procedural Exploration</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Minimal Sci-Fi HUD -->
+  <div id="hud" class="hud">
+    <div class="hud-top-left">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>SPACE BRINJAL</span>
+      </div>
+      <div class="telemetry">
+        <div class="metric">
+          <span class="label">ALT</span>
+          <span id="hud-alt" class="value">0 m</span>
+        </div>
+        <div class="metric">
+          <span class="label">SPD</span>
+          <span id="hud-spd" class="value">0</span>
+        </div>
+        <div class="metric">
+          <span class="label">POS</span>
+          <span id="hud-pos" class="value">0, 0</span>
+        </div>
+        <div class="metric">
+          <span class="label">FPS</span>
+          <span id="hud-fps" class="value">60</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-top-right">
+      <button id="btn-fence" class="hud-btn fence-btn hidden-btn" title="Plant electric fence pillar (F)">FENCE [F]</button>
+      <button id="btn-fence-clear" class="hud-btn hidden-btn" title="Clear all fences (G)">CLEAR</button>
+      <button id="btn-vehicle" class="hud-btn" title="Switch between Spaceship and Rover (V)">ROVER</button>
+      <button id="btn-night" class="hud-btn" title="Toggle Day / Night Tron Mode (N)">NIGHT</button>
+      <button id="btn-seed" class="hud-btn" title="Generate new procedural world">NEW WORLD</button>
+      <button id="btn-help" class="hud-btn" title="Toggle controls help">CONTROLS</button>
+    </div>
+
+    <div id="fence-status" class="fence-status hidden-btn">FENCE READY · PLANT 1ST PILLAR</div>
+
+    <div id="controls-panel" class="controls-panel">
+      <div class="panel-title">FLIGHT CONTROLS</div>
+      <div class="control-row"><kbd>W</kbd><kbd>S</kbd> or <kbd>↑</kbd><kbd>↓</kbd><span>Thrust / Drive</span></div>
+      <div class="control-row"><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd><span>Turn / Steer</span></div>
+      <div class="control-row"><kbd>Space</kbd> / <kbd>C</kbd><span>Ascend / Hop</span></div>
+      <div class="control-row"><kbd>Shift</kbd><span>Turbo Boost</span></div>
+      <div class="control-row"><kbd>F</kbd> / <kbd>G</kbd><span>Plant / Clear Fence (Rover)</span></div>
+      <div class="control-row"><kbd>Drag</kbd> / <kbd>Wheel</kbd><span>Orbit Camera / Zoom</span></div>
+      <div class="control-row"><kbd>V</kbd><span>Switch Ship / Rover</span></div>
+      <div class="control-row"><kbd>N</kbd><span>Day / Night Mode</span></div>
+      <div class="control-row"><kbd>R</kbd><span>Reset Camera &amp; Vehicle</span></div>
+      <div class="control-row"><kbd>H</kbd><span>Toggle HUD</span></div>
+    </div>
+
+    <div id="seed-badge" class="seed-badge">SEED 42071</div>
+
+    <!-- Mobile / Android touch controls (auto-shown on touch devices) -->
+    <div id="touch-controls" class="touch-controls">
+      <div id="touch-stick" class="touch-stick">
+        <div id="touch-knob" class="touch-knob"></div>
+      </div>
+      <div class="touch-actions">
+        <button id="touch-fence" class="touch-btn fence hidden-btn" aria-label="Plant Fence">FENCE</button>
+        <button id="touch-up" class="touch-btn" aria-label="Ascend">▲</button>
+        <button id="touch-down" class="touch-btn" aria-label="Descend">▼</button>
+        <button id="touch-boost" class="touch-btn boost" aria-label="Boost">BOOST</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="error-overlay" class="error-overlay hidden"></div>
+
+  <script type="module" src="./src/main.js?v=4"></script>
+</body>
+</html>
